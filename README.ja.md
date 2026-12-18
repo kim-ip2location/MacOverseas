@@ -20,7 +20,6 @@ Apple シリコン（M シリーズ）＆ Intel Mac 両対応 · macOS 13 以降
   <img src="https://img.shields.io/badge/Version-v1.2.0-EA580C?style=flat-square" alt="Version v1.2.0" />
   <img src="https://img.shields.io/badge/Languages-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%20%7C%20%E6%97%A5%E6%9C%AC%E8%AA%9E-7C3AED?style=flat-square" alt="Languages 简体中文 | 日本語" />
   <img src="https://img.shields.io/badge/License-MIT%20%2F%20Apache--2.0-16A34A?style=flat-square" alt="License" />
-  <a href="https://x.com/xiaoyuboi"><img src="https://img.shields.io/badge/%40xiaoyuboi-111827?style=flat-square&logo=x&logoColor=white" alt="X @xiaoyuboi" /></a>
 </p>
 
 <p>
@@ -31,9 +30,21 @@ Apple シリコン（M シリーズ）＆ Intel Mac 両対応 · macOS 13 以降
 
 [📦 全リリース / ZIP](https://github.com/yushu-ing/MacOverseas/releases) · [💬 フィードバック](#フィードバックお問い合わせ) · [✨ 8 つの対応シナリオ](#対応する-8-つの海外機能シナリオ) · [🚀 使い方](#使い方) · [🛡 権限とプライバシー](#権限の範囲リスクおよびプライバシー開示)
 
-<br />
+<p>
+  <a href="https://yushu.ing"><picture><source
+    media="(prefers-color-scheme: dark)" srcset="assets/studio/yushu.svg#dark" /><img
+    src="assets/studio/yushu.svg" width="24%" height="76" alt="宇数工作室 · 公式サイト yushu.ing" /></picture></a><a href="assets/qr-wechat.png"><picture><source
+    media="(prefers-color-scheme: dark)" srcset="assets/studio/wechat.svg#dark" /><img
+    src="assets/studio/wechat.svg" width="19%" height="76" alt="WeChat · 小宇黑科技の QR コード" /></picture></a><a href="https://space.bilibili.com/82363089"><picture><source
+    media="(prefers-color-scheme: dark)" srcset="assets/studio/bilibili.svg#dark" /><img
+    src="assets/studio/bilibili.svg" width="19%" height="76" alt="Bilibili · 小宇Boi" /></picture></a><a href="https://x.com/xiaoyuboi"><picture><source
+    media="(prefers-color-scheme: dark)" srcset="assets/studio/x.svg#dark" /><img
+    src="assets/studio/x.svg" width="19%" height="76" alt="X · @xiaoyuboi" /></picture></a><a href="https://github.com/yushu-ing/.github/blob/main/profile/QQ.md"><picture><source
+    media="(prefers-color-scheme: dark)" srcset="assets/studio/qq.svg#dark" /><img
+    src="assets/studio/qq.svg" width="19%" height="76" alt="QQ · 番号をコピー、またはチャンネルに参加" /></picture></a>
+</p>
 
-<img src="assets/preview-home.png" alt="MacOverseas メイン画面：8 つの海外 Apple 機能ランチャー" width="760" />
+<img src="assets/preview-home-ja.png" alt="MacOverseas メイン画面：すべて準備完了・ツールバー中/日切替と 8 つの海外 Apple 機能" width="760" />
 
 </div>
 
@@ -119,7 +130,7 @@ Apple News や海外版マップのために誤って SIP を無効化したり�
 
 1. 上部の青いボタンから最新版の `MacOverseas-1.2.0-macOS-Universal.dmg` をダウンロード（または **[Releases](https://github.com/yushu-ing/MacOverseas/releases)** から `.zip` と SHA-256 チェックサムを取得）し、**`Mac外区伴侣.app`** を「アプリケーション」へドラッグします。
 2. 上部の Gatekeeper 案内に従って起動すると、**パスワード不要で自動的に読み取り専用診断を実行**し、端末の地域コード（中国本土版 `CH/A` / 偽装済み / 海外版）、OS 要件、ネットワーク清浄度、8 機能の準備状況を一目で表示します。
-3. **日本語・中国語の切り替え**：macOS のシステム言語が日本語の場合は自動で日本語表示になります。ツールバー右上の **「中/日」** カプセルボタン（`main` 最新版）の**左クリック**で日本語 ↔ 简体中文を即座に切り替えられます（右クリック、または **「その他 (`…`)」／メニューバー「操作」** から「システムに従う」へ戻すことも可能です）。
+3. **日本語・中国語の切り替え**：macOS のシステム言語が日本語の場合は自動で日本語表示になります。ツールバー右上の **「中/日」** カプセルボタンを**左クリックするだけ**で日本語 ↔ 简体中文を即座に切り替えられます（右クリック、または **「その他 (`…`)」／メニューバー「操作」** から「システムに従う」へ戻すことも可能です）。
 4. **Apple News / 海外版マップ / Spotlight & 天気のみを有効化**：**SIP 無効化不要**。該当タイルをクリックしてワンクリック海外位置設定を実行するだけです。
 5. **中国本土版 `CH/A` で Apple Intelligence / ChatGPT 拡張を有効化（Apple シリコン M シリーズ限定・Intel 不可）**：「Apple Intelligence」タイルを開き、内蔵の 3 ステップリカバリガイドでサードパーティ製カーネル拡張のみを許可（`csrutil enable --without kext`・SIP 全無効化ではない）してからアプリ内の **「地域コード解除をインストール」** を実行します。プロキシ設定が分かりにくい場合は、いつでも `⇧⌘P` の **「AI におまかせ」** で匿名化診断を PC 上の AI アシスタントへ渡して自動化できます。
 
@@ -128,7 +139,7 @@ Apple News や海外版マップのために誤って SIP を無効化したり�
 ## 主な特長
 
 - **読み取り専用診断 + 6 軸ネットワーク清浄度 + 13% 停止対策**：Apple シリコン（Rosetta 含む）・macOS バージョン＆Beta・ハードウェア地域コード 3 状態・`eligibilityd`（`GREYMATTER` / `AMERICIUM`、macOS 15.4+ 日本語・中国語対応）・`countryd` ロック・旧 `wloc` HTTPS MITM 傍受を自動検出。ツールバーの **「清浄度」** バッジ（`⌘K`）で `0〜100` 点スコアを算出し、`updates.cdn-apple.com` が低速プロキシ経由になってモデル取得が 13% で止まる問題を検知、`DOMAIN-SUFFIX,cdn-apple.com,DIRECT` ルールをワンクリックコピーできます。
-- **日本語 / 中国語ネイティブ UI ＆ バイリンガル AI 連携（`⇧⌘P`）**：システム言語への自動追従に加え、ツールバーの独立 **「中/日」** カプセル（`main` 最新版）からワンクリックで即時切替（右クリックまたは「その他 (`…`)」でシステム言語連動メニュー表示）。ホームは 8 つのネイティブ大アイコンタイルで構成され、完了済みステップを自動折りたたみして次の行動に集中できます。Antigravity、ChatGPT、Claude、T3 Code、Cursor、DeepSeek、Kimi、MiniMax などのローカル AI や Web AI を自動認識し、日本語／中国語の匿名化プロンプトを自動入力（または任意で自動 ⌘V、**自動送信は一切しません**）。
+- **日本語 / 中国語ネイティブ UI ＆ バイリンガル AI 連携（`⇧⌘P`）**：システム言語への自動追従に加え、ツールバーの独立 **「中/日」** カプセルからワンクリックで即時切替（右クリックまたは「その他 (`…`)」でシステム言語連動メニュー表示）。ホームは 8 つのネイティブ大アイコンタイルで構成され、完了済みステップを自動折りたたみして次の行動に集中できます。Antigravity、ChatGPT、Claude、T3 Code、Cursor、DeepSeek、Kimi、MiniMax などのローカル AI や Web AI を自動認識し、日本語／中国語の匿名化プロンプトを自動入力（または任意で自動 ⌘V、**自動送信は一切しません**）。
 - **高セキュリティな特権実行エンジン**：内蔵ロケーションヘルパーと `enableMacosAI` 関連 7 ファイルはビルド時に SHA-256 ダイジェストを固定し、特権昇格の前後で二重検証＆シンボリックリンク拒否を実施。起動ロードスクリプトは root 専用の `/Library/Application Support/MacOverseas/` へ配置し、`/usr/local/bin` 経由の権限昇格リスクを排除しています。
 
 ---
