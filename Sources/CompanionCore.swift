@@ -1476,6 +1476,38 @@ enum CompanionParsers {
         return (rawIP, cc, region, city, asn, org)
     }
 
+    static func parseIP2LocationJSON(_ data: Data) -> (
+        rawIP: String?,
+        countryCode: String?,
+        region: String?,
+        city: String?,
+        asn: Int?,
+        org: String?
+    )? {
+        guard let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+              obj["error"] == nil else { return nil }
+        func cleanString(_ key: String) -> String? {
+            guard let raw = (obj[key] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines),
+                  !raw.isEmpty, raw != "-" else { return nil }
+            return raw
+        }
+        let rawIP = cleanString("ip")
+        let ccRaw = cleanString("country_code")?.uppercased()
+        let cc = (ccRaw?.count == 2) ? ccRaw : nil
+        let region = cleanString("region_name")
+        let city = cleanString("city_name")
+        var asn: Int?
+        if let asnInt = obj["asn"] as? Int {
+            asn = asnInt
+        } else if let asnStr = cleanString("asn") {
+            let digits = asnStr.uppercased().hasPrefix("AS") ? String(asnStr.dropFirst(2)) : asnStr
+            asn = Int(digits)
+        }
+        let org = cleanString("as")
+        guard rawIP != nil || cc != nil else { return nil }
+        return (rawIP, cc, region, city, asn, org)
+    }
+
     /// Classifies `HEAD https://updates.cdn-apple.com/` into domestic fast direct vs slow overseas proxy.
     /// Uses TCP+TLS handshake latency (preferred over total HTTP RTT, because bare "/" often triggers a
     /// cache MISS back to S3 origin even on a fast 45-100ms domestic KS-CLOUD / Kunlun edge) plus CDN headers.

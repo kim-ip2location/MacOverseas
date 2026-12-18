@@ -166,7 +166,7 @@ Apple News や海外版マップのために誤って SIP を無効化したり�
 ### 3. 外部通信とプライバシーについて
 
 - 本アプリは分析 SDK や広告 SDK を一切含まず、個人情報を収集・送信しません。
-- 診断時には以下の公開エンドポイントへ必要な読み取り専用リクエストのみを送信します：`api.github.com` / `github.com`（到達性・Star 数確認）、Apple 公開プローブ（`ls.apple.com`、`guzzoni.apple.com`、`gs-loc.apple.com`、`apple-relay.*`、`mask-api.icloud.com`、`updates.cdn-apple.com`）、`chatgpt.com/cdn-cgi/trace`、および清浄度評価用の `my.ippure.com`（到達不可時は `ipinfo.io` へ自動フォールバック）。
+- 診断時には以下の公開エンドポイントへ必要な読み取り専用リクエストのみを送信します：`api.github.com` / `github.com`（到達性・Star 数確認）、Apple 公開プローブ（`ls.apple.com`、`guzzoni.apple.com`、`gs-loc.apple.com`、`apple-relay.*`、`mask-api.icloud.com`、`updates.cdn-apple.com`）、`chatgpt.com/cdn-cgi/trace`、および清浄度評価用の `my.ippure.com`（到達不可時は `ipinfo.io`、`api.ip2location.io` へ順次自動フォールバック）。
 - グローバル IP の完全な値はメモリ上で出口比較した直後に `a.b.*.*` へマスクして破棄され、画面表示・診断レポート・AI プロンプトのいずれにも実 IP・正確な緯度経度・パスワード・購読 URL は含まれません（出口が `CN` の場合は都市・ISP・ASN も自動的に非表示にします）。
 - 「AI におまかせ」利用時は、匿名化済みプロンプトを本ユーザーのみ読み取り可能な `~/Library/Caches/MacOverseas/ai-handoff-latest.md`（権限 `0600`）へ保存します。Web 版 AI（ChatGPT / Claude / Grok / Perplexity 等）を明示的にクリックした場合のみ、匿名化済みプロンプトが URL パラメータ経由で渡されます。
 

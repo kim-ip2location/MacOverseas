@@ -400,17 +400,51 @@ enum LiveNetworkProber {
                         cleanOrg = parsed.org
                         lock.unlock()
                     } else {
-                        let out: ProbeOutcome
-                        if let nsErr = (fbErr ?? err) as NSError?,
-                           nsErr.domain == NSURLErrorDomain,
-                           (nsErr.code == NSURLErrorTimedOut || nsErr.code == NSURLErrorCancelled) {
-                            out = .timeout
-                        } else if let http = (fbResp ?? resp) as? HTTPURLResponse {
-                            out = .failed(detail: "HTTP \(http.statusCode)")
-                        } else {
-                            out = .failed(detail: L("连接失败", ja: "接続失敗"))
+                        // Second fallback to IP2Location.io when both IPPure and ipinfo.io fail
+                        var fb2Req = req("https://api.ip2location.io/", method: "GET")
+                        fb2Req.timeoutInterval = min(2.5, timeout)
+                        fb2Req.setValue("application/json", forHTTPHeaderField: "Accept")
+                        lock.lock()
+                        if finished {
+                            lock.unlock()
+                            group.leave()
+                            return
                         }
-                        lock.lock(); cleanOutcome = out; lock.unlock()
+                        let tfb2 = session.dataTask(with: fb2Req) { fb2Data, fb2Resp, fb2Err in
+                            if fb2Err == nil,
+                               let http = fb2Resp as? HTTPURLResponse,
+                               (200...299).contains(http.statusCode),
+                               let fb2Data,
+                               let parsed = CompanionParsers.parseIP2LocationJSON(fb2Data) {
+                                lock.lock()
+                                cleanOutcome = .ok(detail: "IP2Location.io")
+                                cleanSource = "IP2Location.io"
+                                cleanRawIP = parsed.rawIP
+                                cleanCC = parsed.countryCode
+                                cleanRegion = parsed.region
+                                cleanCity = parsed.city
+                                cleanASN = parsed.asn
+                                cleanOrg = parsed.org
+                                lock.unlock()
+                            } else {
+                                let out: ProbeOutcome
+                                if let nsErr = (fb2Err ?? fbErr ?? err) as NSError?,
+                                   nsErr.domain == NSURLErrorDomain,
+                                   (nsErr.code == NSURLErrorTimedOut || nsErr.code == NSURLErrorCancelled) {
+                                    out = .timeout
+                                } else if let http = (fb2Resp ?? fbResp ?? resp) as? HTTPURLResponse {
+                                    out = .failed(detail: "HTTP \(http.statusCode)")
+                                } else {
+                                    out = .failed(detail: L("连接失败", ja: "接続失敗"))
+                                }
+                                lock.lock(); cleanOutcome = out; lock.unlock()
+                            }
+                            group.leave()
+                        }
+                        tasks.append(tfb2)
+                        lock.unlock()
+                        tfb2.resume()
+                        return
                     }
                     group.leave()
                 }
