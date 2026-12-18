@@ -758,6 +758,39 @@ import QuartzCore
         precondition(AppLanguageManager.current == .zhHans && app.window.title == "Mac外区伴侣")
         precondition(findButton("MacGPS 定位", inside: rootView) != nil && findButton("问题反馈", inside: rootView) != nil)
 
+        // Verify macOS 15+ kext privacy approval copy & location timezone confirmation fit showNotice without clipping (zh-Hans + ja)
+        func assertNoticeFits(_ text: String, label: String) {
+            let field = NSTextField(wrappingLabelWithString: text)
+            field.font = .systemFont(ofSize: 12.5, weight: .regular)
+            let h = ceil(field.sizeThatFits(NSSize(width: 362, height: 220)).height)
+            precondition(h <= 136, "\(label) exceeds showNotice 140px cap (measured \(h)px): \(text)")
+        }
+        AppLanguageManager.withLanguage(.zhHans) {
+            if case .needsPrivacyApproval(let baseZh, _) = RegionSpoofParser.classify(command: .install, exitCode: 0, rawOutput: "kext 需要你先手动批准一次\ncom.local.RegionSpoof 被阻止") {
+                let detailZh = AppDelegate.privacyApprovalNoticeDetails(baseSummary: baseZh)
+                precondition(detailZh.contains("部分系统软件需要你注意才能使用") && detailZh.contains("详细信息") && detailZh.contains("⌘Q"), "zh privacy approval guidance must cover macOS 15+ Details row & Settings restart")
+                assertNoticeFits(detailZh, label: "zh privacy approval notice")
+            } else {
+                fatalError("expected zh needsPrivacyApproval")
+            }
+            let locConfirmZh = AppDelegate.locationConfirmDetails(preset: .applePark, switchRegionToUS: true)
+            precondition(locConfirmZh.contains("自动设置时区") && locConfirmZh.contains("MacGPS"), "zh location confirm copy must clarify timezone impact")
+            assertNoticeFits(locConfirmZh, label: "zh location confirm notice")
+        }
+
+        AppLanguageManager.withLanguage(.ja) {
+            if case .needsPrivacyApproval(let baseJa, _) = RegionSpoofParser.classify(command: .install, exitCode: 0, rawOutput: "kext 需要你先手动批准一次\ncom.local.RegionSpoof 被阻止") {
+                let detailJa = AppDelegate.privacyApprovalNoticeDetails(baseSummary: baseJa)
+                precondition(detailJa.contains("詳細") && detailJa.contains("⌘Q"), "ja privacy approval guidance must cover macOS 15+ Details row & Settings restart")
+                assertNoticeFits(detailJa, label: "ja privacy approval notice")
+            } else {
+                fatalError("expected ja needsPrivacyApproval")
+            }
+            let locConfirmJa = AppDelegate.locationConfirmDetails(preset: .applePark, switchRegionToUS: true)
+            precondition(locConfirmJa.contains("タイムゾーン") && locConfirmJa.contains("MacGPS"), "ja location confirm copy must clarify timezone impact")
+            assertNoticeFits(locConfirmJa, label: "ja location confirm notice")
+        }
+
         print("PASS: all-in-one SHA-256 verification, RegionSpoof parser, built-in location/CH-A flows, star milestone flows, Japanese i18n/layout checks, and 8-tile UI tests passed.")
         print("PASS: centered transforms, loading states, immediate result visibility, modal replacement and synchronous hit testing.")
     }

@@ -1097,8 +1097,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                     )
                 case .needsPrivacyApproval(let summary, let log):
                     self.showNotice(
-                        title: L("请去系统设置点一次「允许」", ja: "システム設定で「許可」をクリック"),
-                        details: summary,
+                        title: L("请去系统设置批准系统扩展", ja: "システム設定で拡張機能を許可"),
+                        details: Self.privacyApprovalNoticeDetails(baseSummary: summary),
                         glyph: "hand.raised.fill",
                         tint: .systemOrange,
                         primaryTitle: L("打开隐私与安全性", ja: "プライバシー設定を開く"),
@@ -1198,14 +1198,27 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     // MARK: - Built-In One-Click Location & Recovery Flows
 
-    private func confirmAndApplyBuiltInLocation(preset: BuiltInLocationPreset, switchRegionToUS: Bool) {
+    static func privacyApprovalNoticeDetails(baseSummary: String) -> String {
+        let extra = L(
+            "macOS 15+ 常显示为「部分系统软件需要你注意才能使用 → 详细信息…」；若未看到该行，请先 ⌘Q 退出并重开「系统设置」，或核对恢复模式顺序未反（已批准过直接重启即可）。",
+            ja: "macOS 15 以降は「一部のシステムソフトウェアを使用するには注意が必要です → 詳細…」と表示されます。見当たらない場合は「システム設定」を ⌘Q で再起動するか、リカバリ手順の順序（または許可済み再起動）を確認してください。"
+        )
+        let trimmed = baseSummary.trimmingCharacters(in: .whitespacesAndNewlines)
+        return trimmed.isEmpty ? extra : "\(trimmed)\n\n\(extra)"
+    }
+
+    static func locationConfirmDetails(preset: BuiltInLocationPreset, switchRegionToUS: Bool) -> String {
         let extra = switchRegionToUS ? L("，并将系统地区切为 US（保留中文界面）", ja: "・システム地域を US へ切替（表示言語は維持）") : ""
+        return L(
+            "将直接应用「\(preset.displayName)」定位、锁定国家码 \(preset.countryCode)\(extra) 并清理地图缓存（不会改动系统时区，如开启了「自动设置时区」建议在系统设置关闭；已自动备份原配置，与 MacGPS 互通，随时可一键还原）。",
+            ja: "「\(preset.displayName)」を適用して国コード \(preset.countryCode) をロックし\(extra)、マップキャッシュを削除します（タイムゾーンは変更しませんが「自動的に設定」がオンの場合はオフ推奨。元の設定は自動バックアップされ、MacGPS と共通でいつでも復元可能です）。"
+        )
+    }
+
+    private func confirmAndApplyBuiltInLocation(preset: BuiltInLocationPreset, switchRegionToUS: Bool) {
         showNotice(
             title: L("软件内一键切海外定位", ja: "海外ロケーションをワンクリック適用"),
-            details: L(
-                "将直接应用「\(preset.displayName)」定位、锁定国家码 \(preset.countryCode)\(extra) 并清理地图缓存（自动备份原配置，与 MacGPS 备份互通，随时可一键还原）。",
-                ja: "「\(preset.displayName)」を適用して国コード \(preset.countryCode) をロックし\(extra)、マップキャッシュを削除します（元の設定は自動バックアップされ、MacGPS と共通でいつでも復元可能です）。"
-            ),
+            details: Self.locationConfirmDetails(preset: preset, switchRegionToUS: switchRegionToUS),
             glyph: "location.fill",
             tint: .controlAccentColor,
             primaryTitle: L("确认并输入密码", ja: "管理者承認して適用"),
